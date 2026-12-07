@@ -67,8 +67,70 @@ public class EscapeRoom
     {
       /* TODO: get all the commands working */
 	  /* Your code here */
-    
+    System.out.print("Enter a command: ");
+    String input = UserInput.getValidInput(validCommands);
+
+
+    if (input.equals("right") || input.equals("r"))
+    {
+      px += 1;
+      game.movePlayer(px, py);
+    }
+    else if (input.equals("left") || input.equals("l"))
+    {
+      px -= m;
+      game.movePlayer(px, py);
+    }
+    else if (input.equals("up") || input.equals("u"))
+    {
+      py -= m;
+      game.movePlayer(px, py);
+    }
+    else if (input.equals("down") || input.equals("d"))
+    {
+      py += m;
+      game.movePlayer(px, py);
+    }
+    else if (input.equals("jump") || input.equals("jr"))
+    {
+      px += 2 * m;
+      game.movePlayer(px, py);
+    }
+    else if (input.equals("jumpleft") || input.equals("jl"))
+    {
+      px -= 2 * m;
+      game.movePlayer(px, py);
+    }
+    else if (input.equals("jumpup") || input.equals("ju"))
+    {
+      py -= 2 * m;
+      game.movePlayer(px, py);
+    }
+    else if (input.equals("jumpdown") || input.equals("jd"))
+    {
+      py += 2 * m;
+      game.movePlayer(px, py);
       
+    }
+    else if (input.equals("pickup") || input.equals("p"))
+    {
+      score += game.pickupPrize();
+    }
+    else if (input.equals("quit") || input.equals("q"))
+    {
+      game.endGame();
+      play = false;
+    }
+    else if (input.equals("replay"))
+    {
+      game.replay();
+      px = 0;
+      py = 0;
+      score = 0;
+    }
+    else if (input.equals("help") || input.equals("?"))
+    {
+      System.out.println("Valid commands: right, left, up, down, jump, pickup, quit, replay, help");
     }
 
   
@@ -80,4 +142,4 @@ public class EscapeRoom
   }
 }
 
-        
+}     
