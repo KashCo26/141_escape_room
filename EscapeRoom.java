@@ -59,7 +59,7 @@ public class EscapeRoom
     Scanner in = new Scanner(System.in);
     String[] validCommands = { "right", "left", "up", "down", "r", "l", "u", "d",
     "jump", "jr", "jumpleft", "jl", "jumpup", "ju", "jumpdown", "jd",
-    "pickup", "p", "quit", "q", "replay", "help", "?"};
+    "pickup", "p", "quit", "q", "replay", "help", "?", "springtrap", "st"};
   
     // set up game
     boolean play = true;
@@ -70,37 +70,46 @@ public class EscapeRoom
       System.out.print("Enter a command: ");
       String input = UserInput.getLine().toLowerCase();
 
-      // The conditional statements allow the player to move a certain amount, pick up prizes, quit the game, ask for help, or replay depending on whether they provide a valid command
+      // The conditional statements allow the player to move a certain amount, pick up prizes, quit the game, ask for help, or replay depending on whether they provide a valid command.
+      // The conditional statements also check if the player is on a trap and adjust the score accordingly. If the player provides an invalid command, the score is decremented by 1.
       if (input.equals("right") || input.equals("r"))
       {
+        game.isTrap(m, 0);
         game.movePlayer(m, 0);
       }
       else if (input.equals("left") || input.equals("l"))
       {
+        game.isTrap(-m, 0);
         game.movePlayer(-m, 0);
       }
       else if (input.equals("up") || input.equals("u"))
       {
+        game.isTrap(0, -m);
         game.movePlayer(0, -m);
       }
       else if (input.equals("down") || input.equals("d"))
       {
+        game.isTrap(0, m);
         game.movePlayer(0, m);
       }
       else if (input.equals("jump") || input.equals("jr"))
       {
+        game.isTrap(2*m, 0);
         game.movePlayer(2*m, 0);
       }
       else if (input.equals("jumpleft") || input.equals("jl"))
       {
+        game.isTrap(-2*m, 0);
         game.movePlayer(-2*m, 0);
       }
       else if (input.equals("jumpup") || input.equals("ju"))
       {
+        game.isTrap(0, 2*m);
         game.movePlayer(0, 2*m);
       }
       else if (input.equals("jumpdown") || input.equals("jd"))
       {
+        game.isTrap(0, -2*m);
         game.movePlayer(0, -2*m);
         
       }
@@ -113,6 +122,11 @@ public class EscapeRoom
         game.endGame();
         play = false;
       }
+      else if (input.equals("springtrap") || input.equals("st"))
+      { // spring trap method is called and the score is updated based on whether or not the player is on a trap. If the player is not on a trap, the score is decremented by 5. Else, the score is incremented by 5.
+        score += game.springTrap(0, 0);
+      }
+
       else if (input.equals("replay"))
       {
         game.replay();
@@ -122,7 +136,7 @@ public class EscapeRoom
       }
       else if (input.equals("help") || input.equals("?"))
       {
-        System.out.println("Valid commands: right, left, up, down, jump, pickup, quit, replay, help");
+        System.out.println("Valid commands: right, left, up, down, jump, pickup, quit, replay, help, springtrap");
       }
       // If the user's input is invalid, the score is decremented by 1.
       else {
