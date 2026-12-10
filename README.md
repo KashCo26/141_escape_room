@@ -24,3 +24,11 @@ Project Backlog: [https://docs.google.com/document/d/1zaMwCp2DuvtsxX-rZsGeFpuR7N
    c. Java Constructs: Use .equals() for Strings, if / else if / else branches, a compound Boolean expression, and ++.
 
    d. Clean Code: Call static & non-static GameGUI methods, include clear comments, and avoid runtime errors.
+   
+User input + Game functionality:
+<img width="1734" height="930" alt="image" src="https://github.com/user-attachments/assets/00a615b3-8d51-4c72-a89b-992a529a924d" />
+
+User input to win one game:
+<img width="530" height="595" alt="image" src="https://github.com/user-attachments/assets/0f4023b1-c8ad-4f53-af76-9309a905d5a7" />
+
+<img width="450" height="478" alt="image" src="https://github.com/user-attachments/assets/75789293-ea57-4451-a622-0174957f3943" />
