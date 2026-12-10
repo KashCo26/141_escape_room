@@ -68,7 +68,7 @@ public class EscapeRoom
       /* TODO: get all the commands working */
 	    /* Your code here */
       System.out.print("Enter a command: ");
-      String input = UserInput.getValidInput(validCommands);
+      String input = UserInput.getLine().toLowerCase();
 
       // The conditional statements allow the player to move a certain amount, pick up prizes, quit the game, ask for help, or replay depending on whether they provide a valid command
       if (input.equals("right") || input.equals("r"))
@@ -123,6 +123,11 @@ public class EscapeRoom
       else if (input.equals("help") || input.equals("?"))
       {
         System.out.println("Valid commands: right, left, up, down, jump, pickup, quit, replay, help");
+      }
+      // If the user's input is invalid, the score is decremented by 1.
+      else {
+        score --;
+        System.out.println("Invalid input. Please try again.");
       }
 
     
