@@ -24,6 +24,8 @@ Project Backlog: [https://docs.google.com/document/d/1zaMwCp2DuvtsxX-rZsGeFpuR7N
    c. Java Constructs: Use .equals() for Strings, if / else if / else branches, a compound Boolean expression, and ++.
 
    d. Clean Code: Call static & non-static GameGUI methods, include clear comments, and avoid runtime errors.
+
+We used a pair programming format to work on this project where we alternated between driver and navigator. We were able to overcome challenges in the code and complete the project efficiently as a result of this setup.
    
 User input + Game functionality:
 <img width="1734" height="930" alt="image" src="https://github.com/user-attachments/assets/00a615b3-8d51-4c72-a89b-992a529a924d" />
