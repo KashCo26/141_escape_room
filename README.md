@@ -2,6 +2,8 @@
 
 Project Backlog: [https://docs.google.com/document/d/1zaMwCp2DuvtsxX-rZsGeFpuR7NEx-VBcB9YH-A-iTpI/edit?tab=t.0](url)
 
+Project Video: [https://drive.google.com/file/d/1-yx0IuHqmn7hABuLl4_XGIgXZnntuWiX/view?usp=sharing](url)
+
 **Requirements**
 1.  Actions That Update Score
 
